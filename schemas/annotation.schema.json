@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Economics of LLM-Assisted Financial Research annotation envelope",
+  "description": "Interchange specification. Source-quote support and project-specific attribute semantics require additional validators.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "source_id",
+    "run_id",
+    "model_id",
+    "model_revision",
+    "prompt_version",
+    "label",
+    "evidence",
+    "attributes",
+    "review_status"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "enum": [
+        "answerable",
+        "insufficient_evidence",
+        "conflicting_evidence",
+        "abstain"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "passage_id",
+          "quote"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passage_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Typed project-specific validation is required before analysis."
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "accepted",
+        "corrected",
+        "rejected"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "label": {
+            "not": {
+              "enum": [
+                "abstain",
+                "unknown",
+                "uncertain"
+              ]
+            }
+          }
+        },
+        "required": [
+          "label"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

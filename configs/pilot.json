@@ -1,0 +1,47 @@
+{
+  "project": "llm-economic-research-benchmark",
+  "status": "specification_only",
+  "seed": 20261222,
+  "python_target": [
+    "3.11",
+    "3.12"
+  ],
+  "unit_of_analysis": "Document-question-workflow-model run, with repeated runs grouped by task and issuer",
+  "scope": "Pilot 120 manually verified tasks from 20 issuer annual reports across three sectors. Separate issuers into development and held-out evaluation groups. Start with three workflow types and two model configurations under an explicit call budget.",
+  "primary_outcome": "Measured compute/API cost per verified correct answer, at a prespecified minimum accuracy and evidence-support threshold",
+  "data": {
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "cache_dir": "data/cache",
+    "source_manifest_required": true,
+    "allow_synthetic_as_empirical": false
+  },
+  "llm": {
+    "enabled": false,
+    "provider": null,
+    "model_id": null,
+    "model_revision": null,
+    "prompt_path": "prompts/extract.md",
+    "schema_path": "schemas/annotation.schema.json",
+    "max_paid_budget_usd": 0,
+    "max_requests": 0,
+    "max_retries": 2,
+    "allow_unvalidated_outputs": false
+  },
+  "acquisition": {
+    "network_enabled": false,
+    "max_requests_per_second": 2,
+    "timeout_seconds": 30,
+    "user_agent_env": "SEC_USER_AGENT"
+  },
+  "evaluation": {
+    "gold_standard_required": true,
+    "human_double_coding_required": true,
+    "split_unit": "project_specific_entity_and_time",
+    "model_training_leakage_audit_required": true
+  },
+  "publication": {
+    "findings_available": false,
+    "causal_claim_authorized_by_design": false
+  }
+}

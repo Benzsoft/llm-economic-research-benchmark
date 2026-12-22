@@ -1,0 +1,6 @@
+# Optional local inference/embedding stack; substantial downloads may be required.
+# Hosted LLM integrations can use httpx from requirements.txt without this file.
+# Select compatible versions and hardware before installing; not a tested lockfile.
+sentence-transformers>=3,<7
+transformers>=4.45,<6
+torch>=2.2,<3
